@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bitz — software, written carefully</title>
+<meta name="claude:search" content="Developer-style landing page for a software agency called Bitz, with an animated terminal in a 3D tilting scene, services shown as code files, a filterable project list, a live project estimate calculator, a git-log style process, FAQ and a working enquiry form. Dark editor theme with a light option. Similar to a developer portfolio or engineering studio site.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f14;--panel:#111821;--line:#1e2a37;--ink:#d9e2ec;--mute:#7f8e9e;--amber:#ffb454;--cyan:#5ccfe6;--purple:#c792ea;--green:#aad94c;--accent:#ffb454;--on:#10151b;
+--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#faf8f3;--panel:#fff;--line:#e5e0d3;--ink:#1d2430;--mute:#69727e;--accent:#b45309;--cyan:#0e7490;--purple:#7e3fb3;--green:#4d7c0f;--amber:#b45309;--on:#fff}}
+:root[data-theme="light"]{--bg:#faf8f3;--panel:#fff;--line:#e5e0d3;--ink:#1d2430;--mute:#69727e;--accent:#b45309;--cyan:#0e7490;--purple:#7e3fb3;--green:#4d7c0f;--amber:#b45309;--on:#fff}
+html{scroll-padding-top:80px;scroll-behavior:smooth;overflow-x:hidden}*{box-sizing:border-box}.file,.grid>*{min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:26px 26px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}.mono{font-family:var(--mono)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;height:60px;font:14px var(--mono)}
+.logo{font-weight:700;margin-right:auto;font-size:16px}.logo b{color:var(--accent)}
+.links{display:flex;gap:22px;color:var(--mute)}.links a:hover{color:var(--accent)}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--accent);color:var(--on);font:700 14px var(--mono);border:1px solid var(--accent);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ib{height:36px;min-width:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:13px var(--mono)}#menu{display:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;min-height:640px;padding-top:50px;padding-bottom:50px}
+.status{display:inline-flex;gap:8px;align-items:center;font:13px var(--mono);color:var(--mute);border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:99px;margin-bottom:22px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 var(--green);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
+h1{font:600 clamp(36px,5.2vw,60px)/1.06 var(--sans);letter-spacing:-.035em;margin:0 0 18px}
+h1 em{font-style:normal;font-family:var(--mono);color:var(--accent);font-weight:700}
+.lead{color:var(--mute);font-size:18px;max-width:470px;margin:0 0 28px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;font:12.5px var(--mono);color:var(--mute)}.stack span,.tag{border:1px solid var(--line);border-radius:5px;padding:2px 9px;background:var(--panel)}
+.scene{perspective:1300px;height:460px;display:grid;place-items:center}
+.rig{position:relative;width:min(100%,470px);transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-16deg));transition:transform .2s ease-out}
+.win{background:#0a0e13;border:1px solid #243242;border-radius:10px;overflow:hidden;font:13px/1.75 var(--mono);color:#cbd5e1;box-shadow:0 40px 60px -30px #000}
+.win .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#111821;border-bottom:1px solid #1e2a37;font-size:12px;color:#7f8e9e}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#2a3a4c}.win .bar span{margin-left:8px}
+.term{transform:translateZ(0)}.term pre{margin:0;padding:16px 18px;min-height:250px;white-space:pre-wrap;font:inherit}
+.back{position:absolute;inset:auto -34px -40px auto;width:62%;transform:translateZ(-90px);opacity:.9}.back pre{margin:0;padding:12px 16px;font:inherit}
+.badge{position:absolute;top:-24px;left:-26px;transform:translateZ(80px);background:var(--accent);color:var(--on);font:700 12px var(--mono);padding:8px 12px;border-radius:6px;animation:fl 4.5s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -10px}}
+.g{color:#aad94c}.y{color:#ffb454}.c{color:#5ccfe6}.p{color:#c792ea}.m{color:#5c6b7a}.cur{display:inline-block;width:8px;height:15px;background:#ffb454;vertical-align:-2px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+section{padding:84px 0}h2{font:600 clamp(26px,3.6vw,38px)/1.15 var(--sans);letter-spacing:-.03em;margin:0 0 10px}
+h2:before{content:"// ";font-family:var(--mono);color:var(--accent);font-weight:400}
+.sub{color:var(--mute);max-width:540px;margin:0 0 36px}.alt{background:color-mix(in srgb,var(--panel) 70%,transparent);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .15s,border-color .2s}
+@media(hover:hover){.file:hover{border-color:var(--accent)}}.file .fn{display:flex;justify-content:space-between;padding:9px 16px;border-bottom:1px solid var(--line);font:12.5px var(--mono);color:var(--mute)}
+.file .fn b{color:var(--cyan);font-weight:500}.file .bd{padding:18px 18px 20px}.file h3{margin:0 0 6px;font-size:18px}.file p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:12px var(--mono);color:var(--mute);padding:1px 8px}
+.snip{overflow-wrap:anywhere;background:#0a0e13;color:#cbd5e1;padding:14px 16px;font:12.5px/1.7 var(--mono);min-height:96px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tab{padding:7px 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;font:13px var(--mono)}
+.tab[aria-pressed="true"]{color:var(--on);background:var(--accent);border-color:var(--accent);font-weight:700}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.lab{display:block;font:700 13px var(--mono);color:var(--cyan);margin-bottom:6px}
+.opt{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px}
+.opt label{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer;font-size:14px}
+.opt label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.opt input,input[type=range]{accent-color:var(--accent)}input[type=range]{width:100%;margin-bottom:22px}
+.out{position:sticky;top:80px}.out pre{margin:0;padding:18px;min-height:190px;white-space:pre-wrap;font:13.5px/1.8 var(--mono)}.out .btn{width:100%;margin-top:12px;text-align:center}
+.log{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.log li{position:relative;display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:14px 0;align-items:baseline}
+.log li:before{content:"";position:absolute;left:-29px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.log code{font:13px var(--mono);color:var(--amber)}.log b{font-weight:600}.log span{font:12.5px var(--mono);color:var(--mute)}.log small{display:block;color:var(--mute);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.stats b{display:block;font:700 clamp(30px,4vw,44px) var(--mono);color:var(--accent);letter-spacing:-.04em}.stats span{color:var(--mute);font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{margin:10px 0 0;color:var(--mute)}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.f{display:block;margin-bottom:14px}.f input,.f textarea{width:100%;margin-top:6px;padding:11px 13px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px var(--mono)}
+.f.bad input,.f.bad textarea{border-color:#f87171}.err{display:none;color:#f87171;font:12.5px var(--mono);margin-top:4px}.f.bad .err{display:block}
+.ok{display:none;margin-top:14px;padding:12px 14px;border-radius:6px;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);font:13px var(--mono)}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:8px;align-items:center;background:#25d366;color:#052e16;font:700 14px var(--mono);padding:12px 16px;border-radius:99px;box-shadow:0 8px 24px -8px #000a}.wa:hover{filter:brightness(1.08)}.wa svg{width:20px;height:20px;fill:currentColor}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mute);font:13px var(--mono)}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px}.links.open{display:flex}.links a{padding:11px 0}#menu{display:block}
+.hero .wrap,.calc,.contact{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0;gap:20px}.scene{height:360px}.back{display:none}.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.log li{grid-template-columns:1fr}.out{position:static}section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top">&lt;bitz<b>/</b>&gt;</a>
+<div class="links" id="links"><a href="#services">services</a><a href="#work">projects</a><a href="#quote">estimate</a><a href="#process">process</a><a href="#faq">faq</a><a href="#contact">contact</a></div>
+<button type="button" class="ib" id="theme" aria-label="Switch theme">theme</button><button type="button" class="ib" id="menu" aria-label="Open menu">menu</button>
+</nav></div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<div class="status"><i></i>taking new projects, Q1 2027</div>
+<h1>Software, <em>written carefully.</em></h1>
+<p class="lead">We are a small engineering team in Karachi. We build web apps, mobile apps and AI tools that are fast, tested and easy to maintain.</p>
+<div class="cta"><a class="btn" href="#quote">Get an estimate</a><a class="btn ghost" href="#work">See projects</a></div>
+<div class="stack"><span>React</span><span>Next.js</span><span>Node</span><span>Python</span><span>Flutter</span><span>PostgreSQL</span><span>AWS</span></div>
+</div>
+<div class="scene" id="scene"><div class="rig" id="rig">
+<div class="win back"><div class="bar"><i></i><i></i><i></i><span>deploy.log</span></div><pre><span class="m">build</span>   <span class="g">passed</span>
+<span class="m">tests</span>   <span class="g">128/128</span>
+<span class="m">lighthouse</span> <span class="y">98</span></pre></div>
+<div class="win term"><div class="bar"><i></i><i></i><i></i><span>~/your-idea — zsh</span></div><pre id="term"></pre></div>
+<div class="badge">v1.0.0 shipped</div>
+</div></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<h2>services</h2><p class="sub">One team from first sketch to production.</p>
+<div class="grid">
+<div class="file tilt"><div class="fn"><b>web.tsx</b><span>web</span></div><div class="bd"><h3>Web development</h3><p>Fast, responsive websites and web apps built on modern frameworks.</p><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node</span></div></div></div>
+<div class="file tilt"><div class="fn"><b>app.dart</b><span>mobile</span></div><div class="bd"><h3>Mobile apps</h3><p>Android and iOS apps from a single, well-tested codebase.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">React Native</span></div></div></div>
+<div class="file tilt"><div class="fn"><b>model.py</b><span>ai</span></div><div class="bd"><h3>AI and automation</h3><p>Chatbots, document processing and prediction models added to your product.</p><div class="tags"><span class="tag">Python</span><span class="tag">LLM APIs</span></div></div></div>
+<div class="file tilt"><div class="fn"><b>design.fig</b><span>ux</span></div><div class="bd"><h3>UI/UX design</h3><p>Clear interfaces and clickable prototypes before any code is written.</p><div class="tags"><span class="tag">Figma</span><span class="tag">Design systems</span></div></div></div>
+<div class="file tilt"><div class="fn"><b>infra.yml</b><span>ops</span></div><div class="bd"><h3>Cloud and DevOps</h3><p>CI/CD pipelines, secure hosting and monitoring that wakes us up, not you.</p><div class="tags"><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">GitHub Actions</span></div></div></div>
+<div class="file tilt"><div class="fn"><b>social.md</b><span>brand</span></div><div class="bd"><h3>Social media</h3><p>Post designs, content calendars and branding that keep your pages active.</p><div class="tags"><span class="tag">Post design</span><span class="tag">Content plans</span></div></div></div>
+</div></div></section>
+
+<section id="work" class="alt"><div class="wrap">
+<h2>projects</h2><p class="sub">Sample work. Replace these with your real projects.</p>
+<div class="tabs"><button type="button" class="tab" aria-pressed="true" data-f="all">all</button><button type="button" class="tab" aria-pressed="false" data-f="web">web</button><button type="button" class="tab" aria-pressed="false" data-f="mobile">mobile</button><button type="button" class="tab" aria-pressed="false" data-f="ai">ai</button></div>
+<div class="grid" id="works">
+<div class="file tilt" data-c="web"><div class="snip"><span class="g">POST</span> /api/checkout<br><span class="m">→</span> <span class="c">200 OK</span> <span class="m">38ms</span><br><span class="m">orders today:</span> <span class="y">214</span></div><div class="bd"><h3>E-commerce platform</h3><p>Storefront, payments and an admin panel for a clothing brand.</p><div class="tags"><span class="tag">Next.js</span><span class="tag">Stripe</span></div></div></div>
+<div class="file tilt" data-c="mobile"><div class="snip"><span class="p">class</span> <span class="c">OrderTracker</span> {<br>&nbsp;&nbsp;status: <span class="g">"on_the_way"</span>,<br>&nbsp;&nbsp;eta: <span class="y">12</span> <span class="m">// min</span><br>}</div><div class="bd"><h3>Food delivery app</h3><p>Customer app, rider app and live order tracking.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span></div></div></div>
+<div class="file tilt" data-c="ai"><div class="snip"><span class="m">user:</span> mera order kahan hai?<br><span class="g">bot:</span> Aap ka order kal tak pohanch jayega.<br><span class="m">intent=track_order conf=0.97</span></div><div class="bd"><h3>Support chatbot</h3><p>Answers customers in Urdu and English around the clock.</p><div class="tags"><span class="tag">Python</span><span class="tag">LLM</span></div></div></div>
+<div class="file tilt" data-c="web"><div class="snip"><span class="m">students</span>  <span class="y">1,240</span><br><span class="m">courses</span>   <span class="y">36</span><br><span class="m">avg score</span> <span class="g">+14%</span></div><div class="bd"><h3>Learning portal</h3><p>Courses, quizzes and progress dashboards for a school.</p><div class="tags"><span class="tag">React</span><span class="tag">PostgreSQL</span></div></div></div>
+<div class="file tilt" data-c="mobile"><div class="snip"><span class="p">await</span> book(<span class="g">"Dr. Ahmed"</span>, <span class="y">"10:30"</span>)<br><span class="m">→ reminder sent via SMS</span><br><span class="m">no-shows:</span> <span class="g">−31%</span></div><div class="bd"><h3>Clinic booking app</h3><p>Appointments and reminders that cut missed visits.</p><div class="tags"><span class="tag">React Native</span><span class="tag">Node</span></div></div></div>
+<div class="file tilt" data-c="ai"><div class="snip"><span class="m">forecast(next_30_days)</span><br><span class="m">→</span> <span class="y">+8.4%</span> demand<br><span class="m">mape:</span> <span class="g">6.1%</span></div><div class="bd"><h3>Sales forecasting</h3><p>Predicts demand from past sales so stock is never wasted.</p><div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span></div></div></div>
+</div></div></section>
+
+<section id="quote"><div class="wrap">
+<h2>estimate</h2><p class="sub">Configure your project and the estimate updates live.</p>
+<div class="calc">
+<div>
+<span class="lab">type</span>
+<div class="opt" id="types">
+<label><input type="radio" name="t" value="business-website" data-p="80000" data-w="3" checked>Business website</label>
+<label><input type="radio" name="t" value="web-app" data-p="200000" data-w="8">Web app</label>
+<label><input type="radio" name="t" value="mobile-app" data-p="250000" data-w="10">Mobile app</label>
+<label><input type="radio" name="t" value="ai-solution" data-p="300000" data-w="10">AI solution</label>
+</div>
+<span class="lab">screens: <output id="pgo">8</output></span>
+<input type="range" id="pg" min="1" max="40" value="8">
+<span class="lab">features</span>
+<div class="opt" id="feats">
+<label><input type="checkbox" value="auth" data-p="25000" data-w="1">Login system</label>
+<label><input type="checkbox" value="payments" data-p="40000" data-w="2">Online payments</label>
+<label><input type="checkbox" value="admin" data-p="50000" data-w="2">Admin dashboard</label>
+<label><input type="checkbox" value="ai" data-p="60000" data-w="2">AI features</label>
+</div>
+<span class="lab">timeline</span>
+<div class="opt" id="speed">
+<label><input type="radio" name="s" value="relaxed" data-m=".9" data-x="1.3">Relaxed</label>
+<label><input type="radio" name="s" value="standard" data-m="1" data-x="1" checked>Standard</label>
+<label><input type="radio" name="s" value="rush" data-m="1.25" data-x=".7">Rush</label>
+</div>
+</div>
+<div class="out"><div class="win"><div class="bar"><i></i><i></i><i></i><span>estimate.json</span></div><pre id="json"></pre></div>
+<button class="btn" id="useq" type="button">Request this quote</button></div>
+</div></div></section>
+
+<section id="process" class="alt"><div class="wrap">
+<h2>process</h2><p class="sub">Every project follows the same history.</p>
+<ul class="log">
+<li><code>a3f9c21</code><div><b>discover:</b> goals, users, budget<small>We write down what success looks like before touching code.</small></div><span>week 1</span></li>
+<li><code>b81d4e7</code><div><b>design:</b> wireframes and prototype<small>You click through the product and give feedback early.</small></div><span>week 2</span></li>
+<li><code>c07a95f</code><div><b>build:</b> weekly sprints<small>Working builds every week, with tests and code review.</small></div><span>weeks 3–8</span></li>
+<li><code>d42e6b0</code><div><b>release:</b> deploy and hand over<small>Launch, monitoring and full source code handed to you.</small></div><span>final week</span></li>
+</ul></div></section>
+
+<section><div class="wrap"><div class="stats">
+<div><b data-n="30">0</b><span>projects shipped</span></div><div><b data-n="15">0</b><span>active clients</span></div>
+<div><b data-n="4">0</b><span>weeks to first version</span></div><div><b data-n="98">0</b><span>% delivered on time</span></div>
+</div></div></section>
+
+<section id="faq" class="alt"><div class="wrap" style="max-width:760px">
+<h2>faq</h2><p class="sub">Quick answers before you get in touch.</p>
+<details><summary>How long does a project take?</summary><p>A business website takes 2 to 4 weeks. Apps usually take 8 to 12 weeks depending on features.</p></details>
+<details><summary>How does payment work?</summary><p>We split payment into milestones, so you pay as work is delivered.</p></details>
+<details><summary>Do you support the project after launch?</summary><p>Yes. Every project includes 30 days of free bug fixes, then optional monthly support.</p></details>
+<details><summary>Who owns the code?</summary><p>You do. Full source code and access are handed over at the end.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+<div><h2>contact</h2><p class="sub">Tell us about your idea. We reply within one working day.</p><p class="mono"><a href="https://wa.me/923303967609" target="_blank" rel="noopener" style="color:var(--accent)">WhatsApp: 0330 3967609</a></p></div>
+<div>
+<label class="f" id="fn2"><span class="lab">name</span><input id="n" type="text" autocomplete="name"><span class="err">Please enter your name.</span></label>
+<label class="f" id="fe"><span class="lab">email</span><input id="e" type="email" autocomplete="email"><span class="err">Please enter a valid email.</span></label>
+<label class="f" id="fm"><span class="lab">message</span><textarea id="m" rows="5"></textarea><span class="err">Please add a few details (10 characters or more).</span></label>
+<button class="btn" id="send" type="button">Send on WhatsApp</button>
+<div class="ok" id="ok">Opening WhatsApp with your message. Press send there to reach us.<br><br>Did not open? Copy the message below and send it to <b>0330 3967609</b> on WhatsApp.<textarea id="wam" aria-label="Message to copy" readonly rows="4" style="margin-top:8px;width:100%;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13px var(--mono)"></textarea><button class="btn" id="cp" type="button" style="margin-top:8px">Copy message</button><a class="btn ghost" id="wad" href="#" style="margin-top:8px;margin-left:8px">Open WhatsApp app</a></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 bitz. Hand-built, no templates.</span><span>v1.0.0</span></div></footer>
+<a class="wa" href="https://wa.me/923303967609?text=Hi%20Bitz%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3 4c-.3 0-.7.2-.9.6-.3.5-.5 1.2-.1 2 .6 1.3 1.6 2.6 3 3.5 1.3.8 2.4 1 3.2.8.6-.2 1.2-.8 1.2-1.4 0-.3-.1-.4-.3-.5l-1.5-.7c-.2-.1-.4 0-.5.1l-.6.7c-.1.1-.3.2-.5.1-1-.5-1.9-1.300-2.400-2.200-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3 0-.5l-.7-1.600c-.1-.2-.3-.3-.5-.3z"/></svg>Chat on WhatsApp</a>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+console.log('%c<bitz/>','color:#ffb454;font:700 20px monospace','\nCurious how it is built? Say hello on WhatsApp: 0330 3967609');
+$('#theme').onclick=function(){var d=document.documentElement,light=d.dataset.theme?d.dataset.theme==='light':matchMedia('(prefers-color-scheme:light)').matches;d.dataset.theme=light?'dark':'light'};
+$('#menu').onclick=function(){$('#links').classList.toggle('open')};
+$$('#links a').forEach(function(a){a.onclick=function(){$('#links').classList.remove('open')}});
+var L=['<span class="m">$</span> <span class="c">bitz</span> new your-idea','<span class="m">✔</span> scaffolding project …','<span class="m">✔</span> installing dependencies <span class="g">done</span>','<span class="m">✔</span> running 128 tests <span class="g">all passed</span>','<span class="m">✔</span> deploying to production …','','<span class="g">Live in 4.2s</span> → <span class="y">https://your-idea.com</span>'],T=$('#term'),cmd='bitz new your-idea';
+function show(n,typing){var h=L.slice(0,n).join('\n');T.innerHTML=h+(typing?'':'')+'\n<span class="cur"></span>'}
+function play(){if(rm){show(L.length);return}var i=0;T.innerHTML='<span class="m">$</span> <span class="cur"></span>';
+var k=0,t=setInterval(function(){k++;T.innerHTML='<span class="m">$</span> <span class="c">'+cmd.slice(0,Math.min(k,4))+'</span>'+(k>4?cmd.slice(4,k):'')+'<span class="cur"></span>';if(k>=cmd.length){clearInterval(t);var n=1,s=setInterval(function(){n++;show(n);if(n>=L.length){clearInterval(s);setTimeout(play,5000)}},550)}},70)}
+play();
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!rm&&fine){$('#scene').addEventListener('mousemove',function(e){var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,g=$('#rig');g.style.setProperty('--ry',(-16+x*34)+'deg');g.style.setProperty('--rx',(8-y*28)+'deg')});
+$('#scene').addEventListener('mouseleave',function(){var g=$('#rig');g.style.setProperty('--ry','-16deg');g.style.setProperty('--rx','8deg')});
+$$('.tilt').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg) translateZ(6px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+$$('.tab').forEach(function(t){t.onclick=function(){$$('.tab').forEach(function(x){x.setAttribute('aria-pressed',x===t)});$$('#works .file').forEach(function(w){w.style.display=(t.dataset.f==='all'||w.dataset.c===t.dataset.f)?'':'none'})}});
+function pf(n){return 'PKR '+(Math.round(n/1000)*1000).toLocaleString('en-PK')}
+function calc(){var t=$('#types input:checked'),s=$('#speed input:checked'),pg=+$('#pg').value;$('#pgo').textContent=pg;
+var p=+t.dataset.p+pg*8000,w=+t.dataset.w+Math.ceil(pg/6),f=[];$$('#feats input:checked').forEach(function(x){p+=+x.dataset.p;w+=+x.dataset.w;f.push('"'+x.value+'"')});
+p*=+s.dataset.m;w=Math.max(2,Math.round(w*+s.dataset.x));var lo=pf(p*.85),hi=pf(p*1.15);
+$('#json').innerHTML='{\n  <span class="c">"type"</span>: <span class="g">"'+t.value+'"</span>,\n  <span class="c">"screens"</span>: <span class="y">'+pg+'</span>,\n  <span class="c">"features"</span>: ['+f.map(function(x){return '<span class="g">'+x+'</span>'}).join(', ')+'],\n  <span class="c">"timeline"</span>: <span class="g">"'+s.value+'"</span>,\n  <span class="c">"cost"</span>: <span class="g">"'+lo+' – '+hi.replace('PKR ','')+'"</span>,\n  <span class="c">"weeks"</span>: <span class="y">'+w+'</span>\n}';
+window.Q='Quote request: '+t.value+', '+pg+' screens, features: '+(f.join(', ').replace(/"/g,'')||'none')+', '+s.value+' timeline. Estimate: '+lo+' – '+hi.replace('PKR ','')+', about '+w+' weeks.'}
+$$('#quote input').forEach(function(i){i.addEventListener('input',calc)});calc();
+$('#useq').onclick=function(){$('#m').value=window.Q;bad('#fm',false);$('#contact').scrollIntoView();$('#n').focus()};
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var el=x.target,n=+el.dataset.n,i=0,st=Math.max(1,Math.round(n/40)),tm=setInterval(function(){i=Math.min(n,i+st);el.textContent=i;if(i>=n)clearInterval(tm)},30)})});
+$$('[data-n]').forEach(function(e){io.observe(e)});
+function bad(id,c){$(id).classList.toggle('bad',c);return c}
+var CK={n:function(v){return v.trim().length<2},e:function(v){return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())},m:function(v){return v.trim().length<10}},MP={n:'#fn2',e:'#fe',m:'#fm'};
+['n','e','m'].forEach(function(k){var el=$('#'+k);el.addEventListener('input',function(){if($(MP[k]).classList.contains('bad'))bad(MP[k],CK[k](el.value))});el.addEventListener('blur',function(){if(el.value)bad(MP[k],CK[k](el.value))})});
+$('#send').onclick=function(){var n=$('#n').value.trim(),e=$('#e').value.trim(),m=$('#m').value.trim();
+var a=bad('#fn2',n.length<2),b=bad('#fe',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)),c=bad('#fm',m.length<10);if(a||b||c)return;
+try{var l=JSON.parse(localStorage.getItem('cl_enq')||'[]');l.push({n:n,e:e,m:m,t:new Date().toISOString()});localStorage.setItem('cl_enq',JSON.stringify(l))}catch(x){}
+$('#ok').style.display='block';
+var msg='Hi Bitz! I am '+n+' ('+e+').\n\n'+m;$('#wam').value=msg;$('#wad').href='whatsapp://send?phone=923303967609&text='+encodeURIComponent(msg);window.open('https://wa.me/923303967609?text='+encodeURIComponent(msg),'_blank','noopener')};
+$('#cp').onclick=function(){var t=$('#wam');t.select();try{if(navigator.clipboard){navigator.clipboard.writeText(t.value).catch(function(){try{document.execCommand('copy')}catch(y){}})}else{document.execCommand('copy')}}catch(x){}this.textContent='Copied'};
+</script>
+</body>
+</html>
